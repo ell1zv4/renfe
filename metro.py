@@ -1,42 +1,44 @@
-import http.server
-import http
 import pyperclip
 from playwright.sync_api import sync_playwright
 from bs4 import BeautifulSoup
 import datetime
 
-
 def requesti(origin, destination):
-
     with sync_playwright() as p:
         fhour, shour, thour = '17:50', '17:54', '17:58'
-        hour = datetime.datetime.now() #Para ver cuanto tiempo queda
-        fdifference, sdifference, tdifference = str(hour.hour) + ":" + str(hour.minute), str(hour.hour) + ":" + str(hour.minute), str(hour.hour) + ":" + str(hour.minute)
-        browser = p.chromium.launch(headless=True)
+        now = datetime.datetime.now()
+        fdifference = sdifference = tdifference = f"{now.hour}:{now.minute}"
+
+        # Lanzamos Chromium de forma compatible con Render
+        browser = p.chromium.launch(
+            headless=True,
+            args=["--no-sandbox", "--disable-setuid-sandbox"]
+        )
         page = browser.new_page()
 
         # Cargar la web
-        page.goto(f"https://www.metrobilbao.eus/es/proximos-trenes?frmStn=SES&toStn=BAR&d=03-12-2025", wait_until="networkidle")
+        page.goto(
+            f"https://www.metrobilbao.eus/es/proximos-trenes?frmStn=SES&toStn=BAR&d=03-12-2025",
+            wait_until="networkidle"
+        )
 
         page.wait_for_timeout(2000)
 
         html = page.content()
         pyperclip.copy(html)
 
-        #soup = BeautifulSoup(html, "html.parser")
-        #spans = soup.find_all("span", class_="myApp-c272")
-        #print(spans)
+        # Si quieres parsearlo:
+        # soup = BeautifulSoup(html, "html.parser")
+        # spans = soup.find_all("span", class_="myApp-c272")
+        # print(spans)
+
         browser.close()
 
         if "17:10" in html:
             print("True")
 
-        #firstTrain = [origin, destination, fhour, fdifference]
-        #secondTrain = [origin, destination, shour, sdifference]
-        #thirdTrain = [origin, destination, thour, tdifference]
-
         firstTrain = {
-            'origin' : origin,
+            'origin': origin,
             'destination': destination,
             'hour': fhour,
             'difference': fdifference
@@ -44,30 +46,9 @@ def requesti(origin, destination):
 
         print(firstTrain)
 
-        # Por tanto si que lo detecta, solo te falta poder parsearlo
-        # y ademas de eso exportarlo en formato que sea accesible para 
-        # el movil
-        
-        # Tienes que hacer tambien una aplicacion para movil que coja esos
-        # datos y los refleje, osea el formato de la aplicacion es lo mas importante
+# Aquí defines origen y destino
+origin = 3  # input("Where are you?")
+destination = 2  # input("Where you want to go?")
 
-        # Tienes que hacer tambien un filtro para el texto, eso es muy facil
-        
-        # Tienes que optimizarlo para que tarde menos
-        
-        # Tienes que crear una tarea cron que actualice los datos cada minuto y 
-        # lo ponga en un archivo para que el servidor del la aplicacion movil
-        # solo tenga que leer el archivo y no tener que hacer una llamada al servidor
-        # que tarda un poco en responder
-
-        # Buscar donde servir este servicio python 
-
-# class="myApp-c272", dentro de eso coge el <span>
-
-
-origin = 3#input("Where are you?")
-destination = 2#input("\nWhere you want to go?")
-
-
-#Make here a comprobation of the text, a filter
-requesti(origin,destination)
+# Llamamos a la función
+requesti(origin, destination)
