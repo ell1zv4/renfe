@@ -16,7 +16,7 @@ def requesti(origin, destination):
         page = browser.new_page()
 
         # Cargar la web
-        page.goto(f"https://www.metrobilbao.eus/es/proximos-trenes?frmStn={origin}&toStn=BAR&d=03-12-2025", wait_until="networkidle")
+        page.goto(f"https://www.metrobilbao.eus/es/proximos-trenes?frmStn=SES&toStn=BAR&d=03-12-2025", wait_until="networkidle")
 
         page.wait_for_timeout(2000)
 
@@ -28,7 +28,7 @@ def requesti(origin, destination):
         #print(spans)
         browser.close()
 
-        if "07:54" in html:
+        if "17:10" in html:
             print("True")
 
         #firstTrain = [origin, destination, fhour, fdifference]
@@ -42,7 +42,7 @@ def requesti(origin, destination):
             'difference': fdifference
         }
 
-        
+        print(firstTrain)
 
         # Por tanto si que lo detecta, solo te falta poder parsearlo
         # y ademas de eso exportarlo en formato que sea accesible para 
@@ -65,8 +65,8 @@ def requesti(origin, destination):
 # class="myApp-c272", dentro de eso coge el <span>
 
 
-origin = input("Where are you?")
-destination = input("\nWhere you want to go?")
+origin = 3#input("Where are you?")
+destination = 2#input("\nWhere you want to go?")
 
 
 #Make here a comprobation of the text, a filter
