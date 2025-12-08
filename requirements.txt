@@ -1,3 +1,4 @@
 pyperclip
 playwright
 beautifulsoup4
+chromium
