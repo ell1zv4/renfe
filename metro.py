@@ -1,10 +1,7 @@
 import http.server
-import playwright
 import http
-import os
 import pyperclip
 from playwright.sync_api import sync_playwright
-import re
 from bs4 import BeautifulSoup
 import datetime
 
@@ -28,7 +25,6 @@ def requesti(origin, destination):
 
         #soup = BeautifulSoup(html, "html.parser")
         #spans = soup.find_all("span", class_="myApp-c272")
-            
         #print(spans)
         browser.close()
 
