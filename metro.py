@@ -25,7 +25,6 @@ def requesti(origin, destination):
         page.wait_for_timeout(2000)
 
         html = page.content()
-        pyperclip.copy(html)
 
         # Si quieres parsearlo:
         # soup = BeautifulSoup(html, "html.parser")
@@ -34,7 +33,7 @@ def requesti(origin, destination):
 
         browser.close()
 
-        if "17:10" in html:
+        if "17:37" in html:
             print("True")
 
         firstTrain = {
